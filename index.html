@@ -73,7 +73,6 @@
 
 
     <!-- =========================
-      <!-- =========================
          SOFTWARE & SKILLS
     ========================= -->
     <section id="skills" class="skills">
@@ -120,7 +119,7 @@
     </section>
 
 
-   <!-- =========================
+    <!-- =========================
          MY VIDEO WORKS (FOLDER SYSTEM)
     ========================= -->
     <section id="videos-section" class="portfolio-section">
@@ -139,14 +138,28 @@
                         <i class="fa-solid fa-folder"></i>
                         <i class="fa-solid fa-microphone-lines badge-icon"></i>
                     </div>
-                    <span class="file-count">4 Videos</span>
+                    <span class="file-count">5 Videos</span>
                 </div>
                 <h3>Podcast Editing</h3>
                 <p>Short-form podcast cuts, motion graphics overlays, and storytelling edits.</p>
                 <span class="open-link">Open Folder <i class="fa-solid fa-arrow-right"></i></span>
             </div>
 
-            <!-- FOLDER 2: AFTER EFFECTS SHOWREEL -->
+            <!-- FOLDER 2: STORY TELLING EDITS -->
+            <div class="folder-card" onclick="openFolder('storytelling', 'Story Telling Edits')">
+                <div class="folder-top">
+                    <div class="folder-icon">
+                        <i class="fa-solid fa-folder"></i>
+                        <i class="fa-solid fa-book-open badge-icon"></i>
+                    </div>
+                    <span class="file-count">1 Video</span>
+                </div>
+                <h3>Story Telling Edits</h3>
+                <p>Narrative pacing, emotional storytelling, voiceover syncing, and dramatic edits.</p>
+                <span class="open-link">Open Folder <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+
+            <!-- FOLDER 3: AFTER EFFECTS SHOWREEL -->
             <div class="folder-card" onclick="openFolder('after-effects', 'After Effects Showreel')">
                 <div class="folder-top">
                     <div class="folder-icon">
@@ -160,7 +173,7 @@
                 <span class="open-link">Open Folder <i class="fa-solid fa-arrow-right"></i></span>
             </div>
 
-            <!-- FOLDER 3: LYRICAL SONG EDITING -->
+            <!-- FOLDER 4: LYRICAL SONG EDITING -->
             <div class="folder-card" onclick="openFolder('lyrical', 'Lyrical Song Editing')">
                 <div class="folder-top">
                     <div class="folder-icon">
@@ -221,89 +234,103 @@
             </div>
 
             <!-- VIDEOS INSIDE THE FOLDER -->
-<div class="media-grid">
+            <div class="media-grid">
 
-    <!-- PODCAST VIDEO 1 -->
-    <div class="media-card video-item" data-folder="podcast">
-        <div class="media-box">
-            <iframe
-                src="https://www.youtube-nocookie.com/embed/IeqJDUAvIt0"
-                title="PODCAST 1"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen>
-            </iframe>
-        </div>
-        <div class="card-info">
-            <h3 class="project-title">Short-Form Podcast Edit & Motion Overlays</h3>
-        </div>
-    </div>
+                <!-- PODCAST VIDEO 1 -->
+                <div class="media-card video-item" data-folder="podcast">
+                    <div class="media-box">
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/IeqJDUAvIt0"
+                            title="PODCAST 1"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="card-info">
+                        <h3 class="project-title">Short-Form Podcast Edit & Motion Overlays</h3>
+                    </div>
+                </div>
 
-    <!-- PODCAST VIDEO 2 (SHORT) -->
-    <div class="media-card video-item" data-folder="podcast">
-        <div class="media-box vertical-box">
-            <iframe
-                src="https://www.youtube-nocookie.com/embed/A2u_h1zlhdk"
-                title="PODCAST SHORT 1"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen>
-            </iframe>
-        </div>
-        <div class="card-info">
-            <h3 class="project-title">Podcast Reel Edit — Part 1</h3>
-        </div>
-    </div>
+                <!-- PODCAST VIDEO 2 (SHORT) -->
+                <div class="media-card video-item" data-folder="podcast">
+                    <div class="media-box vertical-box">
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/A2u_h1zlhdk"
+                            title="PODCAST SHORT 1"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="card-info">
+                        <h3 class="project-title">Podcast Reel Edit — Part 1</h3>
+                    </div>
+                </div>
 
-    <!-- PODCAST VIDEO 3 (SHORT) -->
-    <div class="media-card video-item" data-folder="podcast">
-        <div class="media-box vertical-box">
-            <iframe
-                src="https://www.youtube-nocookie.com/embed/qSQf3Tnt768"
-                title="PODCAST SHORT 2"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen>
-            </iframe>
-        </div>
-        <div class="card-info">
-            <h3 class="project-title">Podcast Reel Edit — Part 2</h3>
-        </div>
-    </div>
+                <!-- PODCAST VIDEO 3 (SHORT) -->
+                <div class="media-card video-item" data-folder="podcast">
+                    <div class="media-box vertical-box">
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/qSQf3Tnt768"
+                            title="PODCAST SHORT 2"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="card-info">
+                        <h3 class="project-title">Podcast Reel Edit — Part 2</h3>
+                    </div>
+                </div>
 
-    <!-- PODCAST VIDEO 4 (SHORT) -->
-    <div class="media-card video-item" data-folder="podcast">
-        <div class="media-box vertical-box">
-            <iframe
-                src="https://www.youtube-nocookie.com/embed/tY92jxu0zFQ"
-                title="PODCAST SHORT 3"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen>
-            </iframe>
-        </div>
-        <div class="card-info">
-            <h3 class="project-title">Podcast Reel Edit — Part 3</h3>
-        </div>
-    </div>
+                <!-- PODCAST VIDEO 4 (SHORT) -->
+                <div class="media-card video-item" data-folder="podcast">
+                    <div class="media-box vertical-box">
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/tY92jxu0zFQ"
+                            title="PODCAST SHORT 3"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="card-info">
+                        <h3 class="project-title">Podcast Reel Edit — Part 3</h3>
+                    </div>
+                </div>
 
-    <!-- PODCAST VIDEO 5 (SHORT) -->
-    <div class="media-card video-item" data-folder="podcast">
-        <div class="media-box vertical-box">
-            <iframe
-                src="https://www.youtube-nocookie.com/embed/T-QedF8qEIA"
-                title="PODCAST SHORT 4"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen>
-            </iframe>
-        </div>
-        <div class="card-info">
-            <h3 class="project-title">Podcast Reel Edit — Part 4</h3>
-        </div>
-    </div>
+                <!-- PODCAST VIDEO 5 (SHORT) -->
+                <div class="media-card video-item" data-folder="podcast">
+                    <div class="media-box vertical-box">
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/T-QedF8qEIA"
+                            title="PODCAST SHORT 4"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="card-info">
+                        <h3 class="project-title">Podcast Reel Edit — Part 4</h3>
+                    </div>
+                </div>
 
-</div>
+                <!-- STORY TELLING VIDEO 1 -->
+                <div class="media-card video-item" data-folder="storytelling">
+                    <div class="media-box">
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/YOUR_STORYTELLING_VIDEO_ID"
+                            title="STORY TELLING EDIT 1"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="card-info">
+                        <h3 class="project-title">Narrative Story Telling Edit</h3>
+                    </div>
+                </div>
 
                 <!-- AFTER EFFECTS VIDEO 1 -->
                 <div class="media-card video-item" data-folder="after-effects">
@@ -337,7 +364,6 @@
                     </div>
                 </div>
 
-                
                 <!-- LYRICAL SONG VIDEO 1 -->
                 <div class="media-card video-item" data-folder="lyrical">
                     <div class="media-box">
@@ -370,23 +396,22 @@
                     </div>
                 </div>
 
-                
-
                 <!-- AI VIDEO EDITING 3 (16:9) -->
-<div class="media-card video-item" data-folder="ai-videos">
-    <div class="media-box horizontal-box">
-        <iframe
-            src="https://www.youtube-nocookie.com/embed/oIE2jrhQAz4"
-            title="AI VIDEO EDIT 3"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen>
-        </iframe>
-    </div>
-    <div class="card-info">
-        <h3 class="project-title">Marriage AI + After Effects Edit</h3>
-    </div>
-</div>
+                <div class="media-card video-item" data-folder="ai-videos">
+                    <div class="media-box horizontal-box">
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/oIE2jrhQAz4"
+                            title="AI VIDEO EDIT 3"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="card-info">
+                        <h3 class="project-title">Marriage AI + After Effects Edit</h3>
+                    </div>
+                </div>
+
                 <!-- CAPCUT VIDEO 1 (SHORT) -->
                 <div class="media-card video-item" data-folder="capcut">
                     <div class="media-box vertical-box">
@@ -406,9 +431,8 @@
             </div>
         </div>
     </section>
-    <!-- =========================
-         MY DESIGN WORKS SECTION
-    ========================= -->
+
+
     <!-- =========================
          MY DESIGN WORKS SECTION
     ========================= -->
@@ -425,7 +449,7 @@
                 </div>
                 <div class="card-info">
                     <span class="category-badge">Logo Design</span>
-                    <h3 class="project-title">Personal logo brand</h3>
+                    <h3 class="project-title">Rajendra Custom Wordmark & Monogram</h3>
                 </div>
             </div>
 
@@ -480,6 +504,8 @@
             </div>
         </div>
     </section>
+
+
     <!-- =========================
          CONTACT SECTION
     ========================= -->
