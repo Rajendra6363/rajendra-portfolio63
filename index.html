@@ -9,7 +9,53 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
+<!-- =========================
+         3D TILT & GLARE ENGINE
+    ========================= -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const cards = document.querySelectorAll(
+                ".skill-card, .folder-card, .media-card, .contact-card, .hero-image img"
+            );
 
+            cards.forEach((card) => {
+                // Glare layer add cheyadam (img kakunda vere cards ki)
+                if (card.tagName !== "IMG") {
+                    const glare = document.createElement("div");
+                    glare.className = "tilt-glare";
+                    card.appendChild(glare);
+                }
+
+                card.addEventListener("mousemove", (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+
+                    // Rotation angle (videos/images ki koncham smooth ga)
+                    const maxTilt = card.classList.contains("media-card") ? 8 : 14;
+                    const rotateX = ((y - centerY) / centerY) * -maxTilt;
+                    const rotateY = ((x - centerX) / centerX) * maxTilt;
+
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.03, 1.03, 1.03)`;
+
+                    // Glare light ni mouse daggara move cheyadam
+                    const glare = card.querySelector(".tilt-glare");
+                    if (glare) {
+                        const percentX = (x / rect.width) * 100;
+                        const percentY = (y / rect.height) * 100;
+                        glare.style.background = `radial-gradient(circle at ${percentX}% ${percentY}%, rgba(167, 139, 250, 0.28), transparent 65%)`;
+                    }
+                });
+
+                card.addEventListener("mouseleave", () => {
+                    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+                });
+            });
+        });
+    </script>
 <body>
 
     <!-- =========================
