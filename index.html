@@ -9,53 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<!-- =========================
-         3D TILT & GLARE ENGINE
-    ========================= -->
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const cards = document.querySelectorAll(
-                ".skill-card, .folder-card, .media-card, .contact-card, .hero-image img"
-            );
 
-            cards.forEach((card) => {
-                // Glare layer add cheyadam (img kakunda vere cards ki)
-                if (card.tagName !== "IMG") {
-                    const glare = document.createElement("div");
-                    glare.className = "tilt-glare";
-                    card.appendChild(glare);
-                }
-
-                card.addEventListener("mousemove", (e) => {
-                    const rect = card.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const y = e.clientY - rect.top;
-
-                    const centerX = rect.width / 2;
-                    const centerY = rect.height / 2;
-
-                    // Rotation angle (videos/images ki koncham smooth ga)
-                    const maxTilt = card.classList.contains("media-card") ? 8 : 14;
-                    const rotateX = ((y - centerY) / centerY) * -maxTilt;
-                    const rotateY = ((x - centerX) / centerX) * maxTilt;
-
-                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.03, 1.03, 1.03)`;
-
-                    // Glare light ni mouse daggara move cheyadam
-                    const glare = card.querySelector(".tilt-glare");
-                    if (glare) {
-                        const percentX = (x / rect.width) * 100;
-                        const percentY = (y / rect.height) * 100;
-                        glare.style.background = `radial-gradient(circle at ${percentX}% ${percentY}%, rgba(167, 139, 250, 0.28), transparent 65%)`;
-                    }
-                });
-
-                card.addEventListener("mouseleave", () => {
-                    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
-                });
-            });
-        });
-    </script>
 <body>
 
     <!-- =========================
@@ -184,7 +138,7 @@
                         <i class="fa-solid fa-folder"></i>
                         <i class="fa-solid fa-microphone-lines badge-icon"></i>
                     </div>
-                    <span class="file-count">5 Videos</span>
+                    <span class="file-count">4 Videos</span>
                 </div>
                 <h3>Podcast Editing</h3>
                 <p>Short-form podcast cuts, motion graphics overlays, and storytelling edits.</p>
@@ -248,16 +202,16 @@
             </div>
 
             <!-- FOLDER 6: REAL ESTATE VIDEO EDITING -->
-            <div class="folder-card" onclick="openFolder('Real Estate', 'Real Estate Editing Works')">
+            <div class="folder-card" onclick="openFolder('capcut', 'Real Estate Video Editing')">
                 <div class="folder-top">
                     <div class="folder-icon">
                         <i class="fa-solid fa-folder"></i>
-                        <i class="fa-solid fa-scissors badge-icon"></i>
+                        <i class="fa-solid fa-building badge-icon"></i>
                     </div>
                     <span class="file-count">1 Video</span>
                 </div>
-                <h3>Real Estate Editing Works</h3>
-                <p>Trendy reels, custom color grading LUTs, beat-synced cuts, and dynamic effects.</p>
+                <h3>Real Estate Video Editing</h3>
+                <p>Property walkthrough reels, smooth transitions, color grading, and dynamic real estate edits.</p>
                 <span class="open-link">Open Folder <i class="fa-solid fa-arrow-right"></i></span>
             </div>
 
@@ -282,8 +236,7 @@
             <!-- VIDEOS INSIDE THE FOLDER -->
             <div class="media-grid">
 
-                
-                !-- PODCAST VIDEO 2 (SHORT) -->
+                <!-- PODCAST VIDEO 2 (SHORT) -->
                 <div class="media-card video-item" data-folder="podcast">
                     <div class="media-box vertical-box">
                         <iframe
@@ -459,7 +412,26 @@
                     </div>
                 </div>
 
-        
+                <!-- REAL ESTATE VIDEO 1 (SHORT) -->
+                <div class="media-card video-item" data-folder="capcut">
+                    <div class="media-box vertical-box">
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/kRUkTpV7-10"
+                            title="REAL ESTATE SHORT 1"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="card-info">
+                        <h3 class="project-title">Real Estate Reel Edit — Part 1</h3>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
 
     <!-- =========================
          MY DESIGN WORKS SECTION
@@ -571,7 +543,7 @@
          FOOTER WITH LIVE COUNTER
     ========================= -->
     <footer>
-        <div class="visitor-counter" style="margin-bottom: 10px; font-size: 0.95rem; color: #a78bfa; display: inline-flex; align-items: center; gap: 8px; background: rgba(139, 92, 246, 0.12); padding: 6px 16px; border-radius: 20px; border: 1px solid rgba(139, 92, 246, 0.3);">
+        <div class="visitor-counter">
             <i class="fa-solid fa-eye"></i>
             <span>Portfolio Views: <strong id="visit-count">Loading...</strong></span>
         </div>
@@ -580,9 +552,7 @@
 
     <canvas id="particle-canvas"></canvas>
 
-    <!-- =========================
-         PARTICLE BACKGROUND SCRIPT (ORANGE & SANDAL)
-    ========================= -->
+    <!-- PARTICLE BACKGROUND SCRIPT (ORANGE & SANDAL) -->
     <script>
         (() => {
             const canvas = document.getElementById("particle-canvas");
@@ -617,7 +587,10 @@
                 update() {
                     this.y += this.speedY;
                     this.x += this.speedX;
-                    if (this.y > canvas.height + 10) this.reset(false);
+
+                    if (this.y > canvas.height + 10) {
+                        this.reset(false);
+                    }
                     if (this.x > canvas.width) this.x = 0;
                     if (this.x < 0) this.x = canvas.width;
                 }
@@ -647,9 +620,41 @@
         })();
     </script>
 
-    <!-- =========================
-         3D TILT & GLARE ENGINE
-    ========================= -->
+    <!-- LIVE VISITOR COUNTER SCRIPT -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const countElement = document.getElementById("visit-count");
+            if (!countElement) return;
+
+            const namespace = "rajendra-editor-portfolio-v1";
+            const key = "total-views";
+
+            const hasVisited = sessionStorage.getItem("portfolio_counted");
+            const endpoint = hasVisited
+                ? `https://api.counterapi.dev/v1/${namespace}/${key}/`
+                : `https://api.counterapi.dev/v1/${namespace}/${key}/up`;
+
+            fetch(endpoint)
+                .then(response => {
+                    if (!response.ok) throw new Error("Network response was not ok");
+                    return response.json();
+                })
+                .then(data => {
+                    if (data && typeof data.count === "number") {
+                        countElement.innerText = data.count.toLocaleString();
+                        sessionStorage.setItem("portfolio_counted", "true");
+                    } else {
+                        countElement.innerText = "1";
+                    }
+                })
+                .catch(error => {
+                    console.error("Counter error:", error);
+                    countElement.innerText = "Live";
+                });
+        });
+    </script>
+
+    <!-- 3D TILT & GLARE ENGINE -->
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             const cards = document.querySelectorAll(
@@ -689,41 +694,6 @@
                     card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
                 });
             });
-        });
-    </script>
-
-    <!-- LIVE VISITOR COUNTER SCRIPT -->
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const countElement = document.getElementById("visit-count");
-            if (!countElement) return;
-
-            const namespace = "rajendra-editor-portfolio-v1";
-            const key = "total-views";
-
-            // Only increment once per browser session so refreshes don't spam the count
-            const hasVisited = sessionStorage.getItem("portfolio_counted");
-            const endpoint = hasVisited 
-                ? `https://api.counterapi.dev/v1/${namespace}/${key}/` 
-                : `https://api.counterapi.dev/v1/${namespace}/${key}/up`;
-
-            fetch(endpoint)
-                .then(response => {
-                    if (!response.ok) throw new Error("Network response was not ok");
-                    return response.json();
-                })
-                .then(data => {
-                    if (data && typeof data.count === "number") {
-                        countElement.innerText = data.count.toLocaleString();
-                        sessionStorage.setItem("portfolio_counted", "true");
-                    } else {
-                        countElement.innerText = "1";
-                    }
-                })
-                .catch(error => {
-                    console.error("Counter error:", error);
-                    countElement.innerText = "Live";
-                });
         });
     </script>
 
